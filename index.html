@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Theoo Store | Elite Liquid</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f0f4fd 0%, #d9e2f3 100%);
+            --liquid-1: rgba(168, 230, 207, 0.4);
+            --liquid-2: rgba(255, 211, 182, 0.4);
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --text-main: #1e272e;
+            --text-sub: #57606f;
+            --accent: #007aff;
+            --premium-gold: #FFD700;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: linear-gradient(135deg, #0a0a0b 0%, #121214 100%);
+            --liquid-1: rgba(88, 86, 214, 0.15);
+            --liquid-2: rgba(255, 45, 85, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --text-main: #ffffff;
+            --text-sub: #a1a1a6;
+            --accent: #0a84ff;
+            --card-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .liquid-orbs {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            filter: blur(80px);
+            overflow: hidden;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            animation: drift 20s infinite alternate linear;
+            will-change: transform;
+        }
+
+        .orb-1 { width: 400px; height: 400px; background: var(--liquid-1); top: -10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: var(--liquid-2); bottom: -15%; right: -10%; }
+
+        @keyframes drift {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(100px, 80px, 0); }
+        }
+
+        .header {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translate3d(-50%, 0, 0);
+            width: 92%;
+            max-width: 500px;
+            height: 65px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            box-shadow: var(--card-shadow);
+        }
+
+        .view-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding-top: 95px;
+        }
+
+        .view {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 0 20px 20px;
+            opacity: 0;
+            will-change: opacity, transform;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .view.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+        }
+
+        #view-products {
+            overflow-y: scroll;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            overscroll-behavior-y: contain;
+            padding-bottom: 120px;
+            will-change: transform;
+        }
+
+        #view-products::-webkit-scrollbar { display: none; }
+
+        /* VVIP PRODUCT - PT PRIBADI THEOO */
+        .vvip-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+            border: 2px solid rgba(255, 215, 0, 0.7) !important;
+            padding: 30px 25px !important;
+            border-radius: 30px !important;
+            margin-bottom: 30px !important;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.15);
+            display: block !important;
+        }
+
+        .vvip-grid {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .vvip-icon {
+            background: var(--premium-gold);
+            color: #000;
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .vvip-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            padding-top: 20px;
+        }
+
+        .vvip-price {
+            background: #000;
+            color: gold;
+            padding: 10px 25px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 20px;
+            border: 1px solid gold;
+        }
+        [data-theme="dark"] .vvip-price { background: gold; color: #000; }
+
+        /* REGULAR PRODUCTS */
+        .cat-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-sub);
+            margin: 25px 0 15px 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            will-change: transform;
+        }
+        .glass-card:active { transform: scale(0.96); }
+
+        .price-tag {
+            background: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .home-info {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 22px;
+            margin-top: 25px;
+            max-width: 400px;
+            text-align: left;
+        }
+
+        .home-info div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .liquid-btn {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+            max-width: 350px;
+            height: 60px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(0, 122, 255, 0.2);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <div class="liquid-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <header class="header">
+        <div class="back-btn" id="backBtn" onclick="handleBack()" style="font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.3s; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </div>
+        <div style="font-weight: 800; font-size: 16px; letter-spacing: -1px; position: absolute; left: 50%; transform: translateX(-50%);">THEOO STORE</div>
+        <div onclick="toggleTheme()" style="cursor: pointer; padding: 5px;"><i id="themeIcon" class="fas fa-moon"></i></div>
+    </header>
+
+    <div class="view-wrapper">
+        
+        <!-- HOME -->
+        <section id="view-home" class="view active" style="justify-content: center; align-items: center;">
+            <div style="text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center;">
+                <img src="https://img2.pixhost.to/images/5459/690756019_ajan-1770008811382.jpg" alt="Theoo" style="width: 110px; height: 110px; border-radius: 35px; object-fit: cover; border: 4px solid var(--glass-border);">
+                <h1 style="font-size: 30px; font-weight: 800; margin-top: 20px; letter-spacing: -1.5px;">Elite Experience</h1>
+                <p style="color: var(--text-sub); font-weight: 500;">Premium Digital Hub by Theoo</p>
+
+                <div class="home-info">
+                    <div><i class="fas fa-shield-alt" style="color:var(--accent);"></i> Transaksi Aman & Bergaransi</div>
+                    <div><i class="fas fa-bolt" style="color:var(--accent);"></i> Layanan Super Cepat & Instan</div>
+                    <div><i class="fas fa-code" style="color:var(--accent);"></i> Script & Bot High Quality</div>
+                    <div style="margin-bottom:0;"><i class="fas fa-star" style="color:var(--accent);"></i> VVIP Support 24/7</div>
+                </div>
+
+                <button class="liquid-btn" style="margin-top: 30px;" onclick="navigate('products')">
+                    Lihat Katalog <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PRODUCTS (FULL CATALOG) -->
+        <section id="view-products" class="view">
+            <h2 style="font-size: 24px; font-weight: 800; margin: 10px 0 15px 5px;">Elite Catalog</h2>
+            
+            <div class="cat-title">Ultimate VVIP Access</div>
+            <!-- PT PRIBADI THEOO -->
+            <div class="vvip-card" onclick="openCheckout('PT Pribadi Theo', '350k')">
+                <div class="vvip-grid">
+                    <div class="vvip-icon"><i class="fas fa-crown"></i></div>
+                    <div>
+                        <h3 style="font-size: 22px; font-weight: 800;">PT Pribadi Theo</h3>
+                        <p style="font-size: 14px; font-weight: 500; opacity: 0.8;">Mendapatkan benefit yang super banyak, dan di jamin balik modal ( asal mau usaha )</p>
+                    </div>
+                </div>
+                <div class="vvip-price-row">
+                    <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.7;">Top Tier Access</span>
+                    <div class="vvip-price">350k</div>
+                </div>
+            </div>
+
+            <div class="cat-title">Kayzen Series</div>
+            <div class="glass-card" onclick="openCheckout('Akses Apk Bug Kayzen 1 Minggu', '10k')">
+                <div><h3>Akses 1 Minggu</h3><p style="font-size: 12px; color: var(--text-sub);">Kayzen Edition</p></div>
+                <div class="price-tag">10k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Akses Apk Bug Kayzen 1 Bulan', '15k')">
+                <div><h3>Akses 1 Bulan</h3><p style="font-size: 12px; color: var(--text-sub);">Kayzen Edition</p></div>
+                <div class="price-tag">15k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Ress Apk Bug Kayzen', '35k')">
+                <div><h3>Ress Kayzen</h3><p style="font-size: 12px; color: var(--text-sub);">Special Access</p></div>
+                <div class="price-tag">35k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Partner Apk Bug Kayzen', '60k')">
+                <div><h3>Partner Kayzen</h3><p style="font-size: 12px; color: var(--text-sub);">Official Partner</p></div>
+                <div class="price-tag">60k</div>
+            </div>
+
+            <div class="cat-title">Panel & Bot</div>
+            <div class="glass-card" onclick="openCheckout('Panel Unli', '10k')">
+                <div><h3>Panel Unli</h3><p style="font-size: 12px; color: var(--text-sub);">Unlimited Power</p></div>
+                <div class="price-tag">10k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Base Bot WhatsApp', '25k')">
+                <div><h3>Base Bot WA</h3><p style="font-size: 12px; color: var(--text-sub);">Ready to Use</p></div>
+                <div class="price-tag">25k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Base Bot Telegram', '20k')">
+                <div><h3>Base Bot Tele</h3><p style="font-size: 12px; color: var(--text-sub);">Stable Version</p></div>
+                <div class="price-tag">20k</div>
+            </div>
+
+            <div class="cat-title">Functions</div>
+            <div class="glass-card" onclick="openCheckout('Partner Function', '35k')">
+                <div><h3>Partner Function</h3><p style="font-size: 12px; color: var(--text-sub);">Elite Level</p></div>
+                <div class="price-tag">35k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Owner Function', '50k')">
+                <div><h3>Owner Function</h3><p style="font-size: 12px; color: var(--text-sub);">Master Access</p></div>
+                <div class="price-tag">50k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Staff Function', '70k')">
+                <div><h3>Staff Function</h3><p style="font-size: 12px; color: var(--text-sub);">High Rank</p></div>
+                <div class="price-tag">70k</div>
+            </div>
+
+            <div class="cat-title">Emperior Series</div>
+            <div class="glass-card" onclick="openCheckout('Script Emperior', '10k')">
+                <div><h3>Script Emperior</h3><p style="font-size: 12px; color: var(--text-sub);">Core Script</p></div>
+                <div class="price-tag">10k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Script Emperior Free Up 1x', '15k')">
+                <div><h3>Script + Up 1x</h3><p style="font-size: 12px; color: var(--text-sub);">Bonus Update</p></div>
+                <div class="price-tag">15k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Reseller Emperior', '25k')">
+                <div><h3>Reseller</h3><p style="font-size: 12px; color: var(--text-sub);">Emperior Tier</p></div>
+                <div class="price-tag">25k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('PT Emperior', '35k')">
+                <div><h3>PT Emperior</h3><p style="font-size: 12px; color: var(--text-sub);">Official PT</p></div>
+                <div class="price-tag">35k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Mods Emperior', '50k')">
+                <div><h3>Mods Emperior</h3><p style="font-size: 12px; color: var(--text-sub);">Modified Access</p></div>
+                <div class="price-tag">50k</div>
+            </div>
+
+            <div class="cat-title">Services & Others</div>
+            <div class="glass-card" onclick="openCheckout('Jasa Build Apk Bug', '50k')">
+                <div><h3>Jasa Build Apk</h3><p style="font-size: 12px; color: var(--text-sub);">Custom Build</p></div>
+                <div class="price-tag">50k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Ress Nocus', '30k')">
+                <div><h3>Ress Nocus</h3><p style="font-size: 12px; color: var(--text-sub);">Nocus Edition</p></div>
+                <div class="price-tag">30k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('PT Nocus', '50k')">
+                <div><h3>PT Nocus</h3><p style="font-size: 12px; color: var(--text-sub);">Nocus Partner</p></div>
+                <div class="price-tag">50k</div>
+            </div>
+            <div class="glass-card" onclick="openCheckout('Mods Nocus', '80k')">
+                <div><h3>Mods Nocus</h3><p style="font-size: 12px; color: var(--text-sub);">Extreme Mods</p></div>
+                <div class="price-tag">80k</div>
+            </div>
+        </section>
+
+        <!-- CHECKOUT -->
+        <section id="view-checkout" class="view" style="justify-content: center; align-items: center;">
+            <div style="background: var(--glass-bg); padding: 35px; border-radius: 35px; border: 1px solid var(--glass-border); text-align: center; width: 100%; max-width: 400px;">
+                <h2 style="font-size: 20px; font-weight: 800;">Payment Gateway</h2>
+                <p id="itemName" style="color: var(--accent); font-weight: 700; margin: 10px 0 25px;">-</p>
+                <div style="background: white; padding: 15px; border-radius: 25px; display: inline-block; margin-bottom: 25px;">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TheooStorePay" alt="QRIS" style="width: 140px; height: 140px;">
+                </div>
+                <button class="liquid-btn" style="background: #25D366;" onclick="window.open('https://wa.me/6281547694445')">
+                    <i class="fab fa-whatsapp"></i> Chat Owner
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        let currentView = 'home';
+
+        function navigate(viewId) {
+            const currentEl = document.querySelector('.view.active');
+            const targetEl = document.getElementById('view-' + viewId);
+            const backBtn = document.getElementById('backBtn');
+
+            if(currentEl) {
+                currentEl.style.opacity = '0';
+                currentEl.style.transform = 'translate3d(0, 15px, 0)';
+                setTimeout(() => {
+                    currentEl.style.display = 'none';
+                    currentEl.classList.remove('active');
+                    targetEl.style.display = 'flex';
+                    targetEl.offsetHeight; 
+                    targetEl.classList.add('active');
+                    targetEl.style.opacity = '1';
+                    targetEl.style.transform = 'translate3d(0, 0, 0)';
+                }, 300);
+            }
+
+            backBtn.style.opacity = (viewId === 'home') ? '0' : '1';
+            backBtn.style.pointerEvents = (viewId === 'home') ? 'none' : 'auto';
+            currentView = viewId;
+        }
+
+        function handleBack() {
+            if (currentView === 'checkout') navigate('products');
+            else if (currentView === 'products') navigate('home');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            icon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        function openCheckout(name, price) {
+            document.getElementById('itemName').innerText = `${name} • Rp ${price}`;
+            navigate('checkout');
+        }
+    </script>
+</body>
+</html>
+
